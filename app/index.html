@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="referrer" content="no-referrer">
+  <title>Duplex Rehearsal · Client conversations</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/client.js"></script>
+</head>
+<body>
+<header><div class="nav wrap">
+  <a class="brand" href="/" aria-label="Duplex Rehearsal home"><img src="/mark.svg" alt="" width="38" height="38"><span>Duplex <b>Rehearsal</b></span></a>
+  <div class="row"><button id="guide" class="link">How it works</button><span class="pill" id="badge"><i></i>Invite only</span><button id="account" hidden>Account</button></div>
+</div></header>
+<main class="wrap">
+  <section id="entry">
+    <div class="left">
+      <div class="eyebrow"><span></span> Client role-play</div>
+      <h1>Practice the <br><em>hard part.</em></h1>
+      <p class="lede">Rehearse a tough conversation with a lifelike AI client. Try your opening, handle pushback and find the words before the real call.</p>
+      <form id="signin">
+        <label for="code">Invitation code</label>
+        <div class="join"><input type="password" id="code" placeholder="Paste your code or invite link" maxlength="500" autocomplete="off" required>
+        <button class="primary" id="enter">Enter room <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+        <div id="notice" role="status" class="error"></div>
+      </form>
+      <button class="link accent" id="preview"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5ZM9 9h6M9 13h6m-6 4h4"/></svg> Explore a sample brief</button>
+    </div>
+    <article class="portrait">
+      <div class="glass"><i></i>AI client preview</div>
+      <div class="quote"><div class="identity">Liv <span>·</span> VP of Marketing</div>
+        <blockquote>“Leads went up. Why did sales go down?”</blockquote>
+        <div class="sound" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </article>
+  </section>
+  <section id="room" hidden>
+    <div class="bar"><div><div class="eyebrow"><span></span> Practice room</div><h2 id="heading">Choose a brief</h2></div><span id="credits" class="pill"></span></div>
+    <div class="layout">
+      <div>
+        <div class="stage portrait">
+          <video id="liv" playsinline autoplay hidden></video>
+          <div class="glass" id="status">AI client · Preview</div>
+          <div class="glass" id="time">02:00</div>
+          <div id="clientname"></div>
+          <div class="controls">
+            <button id="start" class="primary">Start rehearsal</button>
+            <button id="mic" hidden>Mute</button>
+            <button id="end" hidden>End call</button>
+            <button id="play" hidden>Play audio</button>
+          </div>
+        </div>
+        <p class="note" id="info" role="status"></p>
+        <section id="captions" hidden><h3>Conversation</h3><div id="lines"></div><p class="note">Only visible in this tab. Cleared on refresh or your next rehearsal.</p></section>
+      </div>
+      <div class="panel">
+        <label for="select">Scenario</label>
+        <select id="select"></select>
+        <div id="brief"></div>
+        <section id="reflection" hidden><h3>How did you do?</h3><div id="checks"></div></section>
+        <button id="solo">Practice solo · Free</button>
+      </div>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to open the rehearsal room.</noscript>
+</main>
+<footer class="wrap"><span>Duplex Rehearsal · Private pilot</span><button id="privacy" class="link">Privacy &amp; data</button></footer>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="bar"><h2 id="dialogTitle"></h2><button class="close" aria-label="Close">×</button></div>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>

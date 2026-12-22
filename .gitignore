@@ -1,0 +1,16 @@
+node_modules/
+.vercel/
+dist/
+.env
+.env.*
+!.env.example
+*.pem
+*.log
+*.sql.gz
+*.har
+*.webm
+*.wav
+*.m4a
+*.mp4
+coverage/
+.DS_Store

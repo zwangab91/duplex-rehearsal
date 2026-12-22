@@ -1,0 +1,12 @@
+.git/
+.env*
+.vercel/
+node_modules/
+dist/
+test/
+coverage/
+*.log
+*.pem
+*.har
+*.sql.gz
+README.md
