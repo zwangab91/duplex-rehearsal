@@ -80,6 +80,7 @@ form.onsubmit=async e=>{
     await api('claim',{code})
     $('code').value=''
     await refresh()
+    if(state.signedIn)window.scrollTo(0,0)
     if(!state.signedIn)msg('Allow first-party cookies, then ask the host to reissue your link.')
   }catch(e){msg(e.message)}
   finally{$('enter').disabled=false}
@@ -123,7 +124,7 @@ function setup(){
   $('status').textContent='AI client · Preview'
   $('time').textContent='02:00'
 }
-$('select').onchange=setup
+$('select').onchange=()=>{setup();view()}
 setup()
 function lock(on){
   if(!on)currentAttempt=null
@@ -131,6 +132,7 @@ function lock(on){
   $('select').disabled=on
   $('account').disabled=on
   show('start',!on);show('end',on);show('solo',!on)
+  if(on&&matchMedia('(max-width:780px)').matches)$('heading').scrollIntoView({block:'start'})
   $('end').textContent='End call'
   show('mic',false);show('play',false)
 }
@@ -142,6 +144,7 @@ function finish(reason){
   show('liv',false)
   $('status').textContent='Practice ended'
   show('reflection')
+  if(!reason&&matchMedia('(max-width:780px)').matches)$('reflection').scrollIntoView({block:'center'})
   $('info').textContent=reason||'Review your approach with the checklist before trying again.'
   const message=$('info').textContent
   refresh().then(()=>{if(!running)$('info').textContent=message}).catch(()=>{})

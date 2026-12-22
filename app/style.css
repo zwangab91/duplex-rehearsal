@@ -60,7 +60,7 @@ footer button.link{font-size:13px}
 #room{padding:38px 0 56px}
 .bar{gap:14px}
 h2{font-size:42px;letter-spacing:-.035em;line-height:1.08}
-#heading{margin-top:18px}
+#heading{margin-top:18px;scroll-margin-top:18px}
 .layout{display:grid;grid-template-columns:1.55fr 1fr;gap:32px;align-items:start;margin-top:20px}
 .panel,dialog{padding:30px;border-radius:22px;background:#fff;border:1px solid var(--line)}
 #time{left:auto;right:24px;font-variant-numeric:tabular-nums}

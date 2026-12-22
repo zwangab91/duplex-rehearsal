@@ -103,7 +103,7 @@ An invite expires after 48 hours. Its 256-bit code is in the URL fragment, remov
 
 ### Stripe test and launch checklist
 
-1. Use a Stripe sandbox, a fixed monthly recurring price and a billing portal with end-of-period cancellation. Register `https://YOUR-DOMAIN/api/studio?op=webhook` for `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed` and `customer.subscription.created`, `.updated` and `.deleted`.
+1. Use a Stripe sandbox, a fixed monthly recurring price and a billing portal with end-of-period cancellation. Register `https://YOUR-DOMAIN/api/studio?op=webhook` for `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed` and `customer.subscription.created`, `customer.subscription.updated` and `customer.subscription.deleted`.
 2. Enter with a private invite, then open **Account → Test checkout**. Use only Stripe test information. Verify the portal, failed-payment behavior and cancellation. The return URL grants nothing. Webhooks verify signatures, deduplicate event IDs and fetch current Stripe state. Paid calls recheck the active subscription, price, quantity, billing period and paid invoice. Repeated events preserve consumed credits.
 3. Validate a short, consented microphone call with restricted accounts. Confirm a single provider session per reservation, the duration limits, audio sync, disconnection and invoice reconciliation before expanding the pilot.
 4. Before taking real payments, use plans permitting commercial service, review privacy and refund disclosures, arrange support and ensure next month's capacity. Use a paid host plan where required. Configure fresh live Stripe secrets, portal, product, webhook and a designated subscriber. Keep real payments off until that review is complete.
@@ -114,7 +114,7 @@ An invite expires after 48 hours. Its 256-bit code is in the URL fragment, remov
 
 ## References
 
-- [OpenAI GPT-Live model and pricing](https://developers.openai.com/api/docs/models/gpt-live-1.2) and [Live WebSocket guide](https://developers.openai.com/api/docs/guides/live-websocket)
+- [OpenAI GPT-Live model and pricing](https://developers.openai.com/api/docs/models/gpt-live-1.2) and [Live WebSocket guide](https://developers.openai.com/api/docs/guides/voice-websockets)
 - [Anam JavaScript SDK](https://anam.ai/docs/javascript-sdk/quickstart), [session limits](https://anam.ai/changelog/session-length-limits) and [pricing](https://anam.ai/pricing)
 - [Vercel WebSockets](https://vercel.com/docs/functions/websockets) and [plan guidelines](https://vercel.com/docs/limits/fair-use-guidelines)
 - [Stripe subscription webhooks](https://docs.stripe.com/billing/subscriptions/webhooks) and [test mode](https://docs.stripe.com/testing)

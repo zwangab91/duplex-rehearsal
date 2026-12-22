@@ -8,7 +8,7 @@ import WebSocket from 'ws'
 import Stripe from 'stripe'
 import {settings,plan} from '../lib/config.js'
 import {handle} from '../lib/service.js'
-import {attach,avatar,sessionConfig} from '../lib/live.js'
+import {attach,avatar,serve,sessionConfig} from '../lib/live.js'
 import {period,webhook,syncBilling,redirect} from '../lib/billing.js'
 import {one,invite,claim,member,reserve,balance,finish} from '../lib/db.js'
 import {scenarios} from '../lib/scenarios.js'
@@ -197,4 +197,49 @@ test('free or mismatched invoice denied, sandbox payments never mint credits',as
   await syncBilling(db,id,{...paid,test:true},{subscriptions:{list:async()=>({data:[sub]})}})
   assert.equal(await balance(db,id,true),undefined)
   await assert.rejects(redirect(db,id,{...paid,calls:false},'checkout',{}),{status:409})
+})
+
+test('missing budget or no credit prevents token issuance, including after retries',async()=>{
+  const {key}=await pilot()
+  await db.query('DELETE FROM rehearsal.budgets')
+  let issued=0
+  const attempt=async()=>{
+    const socket=Object.assign(new EventEmitter(),{readyState:1,close(){},send(){}})
+    await serve(socket,{db,cfg,key,scenario:scenarios[0]},{
+      avatar:async()=>{issued++;return 'mock'},
+      connect(){throw Error('unexpected vendor connection')}
+    })
+  }
+  await attempt()
+  await db.query('UPDATE rehearsal.grants SET used=credits')
+  await attempt()
+  assert.equal(issued,0)
+  assert.equal((await one(db,'SELECT count(*)::int AS n FROM rehearsal.runs')).n,0)
+})
+
+test('uncertain token issuance keeps exactly one debit and rejects a repeat',async()=>{
+  const {id,key}=await pilot()
+  let issued=0
+  for(let i=0;i<2;i++){
+    const socket=Object.assign(new EventEmitter(),{readyState:1,close(){},send(){}})
+    await serve(socket,{db,cfg,key,scenario:scenarios[0]},{
+      avatar:async()=>{issued++;throw Error('upstream unavailable')}
+    })
+  }
+  assert.equal(issued,1)
+  assert.equal((await balance(db,id,false)).used,1)
+  assert.equal((await one(db,'SELECT spent FROM rehearsal.budgets')).spent,plan.reserve)
+})
+
+test('real checkout requires the operator-selected buyer and a full unused block of budget',async()=>{
+  const {id}=await invite(db)
+  await assert.rejects(redirect(db,id,paid,'checkout',{}),{status:409})
+  await db.query('UPDATE rehearsal.budgets SET spent=1500')
+  await assert.rejects(redirect(db,id,{...paid,paidMember:id},'checkout',{}),{status:409})
+})
+
+test('disabled deployments always reject upgraded sockets before requesting a database',async t=>{
+  const url=(await server(t,{...cfg,calls:false})).replace('http','ws')+'/api/live?case=quality'
+  const rejected=new WebSocket(url,{origin:cfg.origin,headers:{cookie:'__Host-duplex='+'a'.repeat(43)}})
+  assert.match((await once(rejected,'error'))[0].message,/403/)
 })
